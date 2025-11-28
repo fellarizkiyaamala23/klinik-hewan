@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="container">
+        <div class="left-column">
+            <img src="icon.png" alt="Clinic Image" class="clinic-image">
+            <h1>Fella's Pet Care Center</h1>
+            <p>Tulus dalam merawat, ahli dalam menyembuhkan. Kebahagiaan hewan peliharaan Anda adalah tujuan kami.</p>
+        </div>
+        <div class="right-column">
+            <form id="mainForm" class="left-column">
+                <h2>Identitas Pemilik Hewan</h2>
+                <label for="namaPemilik">Nama Pemilik:</label>
+                <input type="text" id="namaPemilik" required>
+                <label for="nomorTlp">Nomor Telepon:</label>
+                <input type="tel" id="nomorTlp" required>
+            
+                <h2>Identitas Hewan</h2>
+                <label for="namaHewan">Nama Hewan:</label>
+                <input type="text" id="namaHewan">
+                <label for="petType">Jenis Hewan:</label>
+                <input type="text" id="petType" required>
+            
+                <h2>Kunjungan</h2>
+                <label for="tanggal">Tanggal Kunjungan:</label>
+                <input type="date" id="tanggal" required>
+                <label for="jenisPerawatan">Jenis Perawatan:</label>
+                <select id="jenisPerawatan" required>
+                    <option value="" disabled selected>Pilih disini</option>
+                    <option value="SPA">SPA</option>
+                    <option value="Pemeriksaan kesehatan rutin">Pemeriksaan kesehatan rutin</option>
+                    <option value="Pengobatan penyakit">Pengobatan penyakit</option>
+                    <option value="Vaksinasi">Vaksinasi</option>
+                    <option value="Perawatan gigi/mata/telinga">Perawatan gigi/mata/telinga</option>
+                    <option value="Perawatan kulit & bulu">Perawatan kulit & bulu</option>
+                    <option value="Penitipan sementara">Penitipan sementara</option>
+                </select>
+            
+                <div class="button-container">
+                    <button type="submit" id="submitBtn">Submit</button>
+                    <button type="button" id="cancelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="table-container">
+        <h2>Data Pemilik Hewan</h2>
+        <div class="search-sort-container">
+            <input type="text" id="searchOwner" onkeyup="searchTable('ownerTable', 'searchOwner')" placeholder="Cari disini...">
+            <button onclick="sortTable('ownerTable', 0)" id="sortBtn">Sort A-Z</button>
+            <button onclick="sortTableDesc('ownerTable', 0)" id="sortBtn">Sort Z-A</button>
+        </div>
+        <table id="ownerTable">
+            <thead>
+                <tr>
+                    <th>Nama Pemilik</th>
+                    <th>Nomor Telepon</th>
+                    <th>Nama Hewan</th>
+                    <th>Jenis Hewan</th>
+                    <th>Tanggal Kunjungan</th>
+                    <th>Jenis Perawatan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

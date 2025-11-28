@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: script.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: script.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * Menangani form saat disubmit, menambah entri baru ke tabel, dan menampilkan pesan.
+ * @param {Event} event - Event submit.
+ */
+document.getElementById('mainForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    addEntry();
+    alert('Data berhasil disimpan!');
+});
+
+/**
+ * Mereset form saat tombol cancel diklik dan menampilkan pesan.
+ */
+document.getElementById('cancelButton').addEventListener('click', function() {
+    document.getElementById('mainForm').reset();
+    alert('Form berhasil direset!');
+});
+
+/**
+ * Menambahkan entri baru ke tabel.
+ */
+function addEntry() {
+    let namaPemilik = document.getElementById('namaPemilik').value;
+    let nomorTlp = document.getElementById('nomorTlp').value;
+    let namaHewan = document.getElementById('namaHewan').value;
+    let petType = document.getElementById('petType').value;
+    let tanggal = document.getElementById('tanggal').value;
+    let jenisPerawatan = document.getElementById('jenisPerawatan').value;
+
+    if (namaPemilik === '' || nomorTlp === '' || petType === '' || tanggal === '' || jenisPerawatan === '') {
+        alert('Silakan isi kolom yang tersedia!');
+        return;
+    }
+
+    let table = document.getElementById('ownerTable').getElementsByTagName('tbody')[0];
+    if (!table) {
+        console.error("Tabel tidak ditemukan");
+        return;
+    }
+
+    let newRow = table.insertRow();
+
+    newRow.insertCell(0).innerHTML = namaPemilik;
+    newRow.insertCell(1).innerHTML = nomorTlp;
+    newRow.insertCell(2).innerHTML = namaHewan;
+    newRow.insertCell(3).innerHTML = petType || '-';
+    newRow.insertCell(4).innerHTML = tanggal;
+    newRow.insertCell(5).innerHTML = jenisPerawatan;
+    newRow.insertCell(6).innerHTML = `&lt;div class="button-aksi">
+        &lt;button onclick="editRow(this)" class="edit-button">&lt;i class="fas fa-edit">&lt;/i>&lt;/button>
+        &lt;button onclick="deleteRow(this)" class="delete-button">&lt;i class="fas fa-trash">&lt;/i>&lt;/button>
+    &lt;/div>`;
+
+    document.getElementById('mainForm').reset();
+}
+
+/**
+ * Mengedit baris di tabel.
+ * @param {HTMLElement} btn - Tombol edit yang diklik.
+ */
+function editRow(btn) {
+    let row = btn.parentNode.parentNode.parentNode;
+    let cells = row.getElementsByTagName("td");
+
+    document.getElementById('namaPemilik').value = cells[0].innerHTML;
+    document.getElementById('nomorTlp').value = cells[1].innerHTML;
+    document.getElementById('namaHewan').value = cells[2].innerHTML;
+    document.getElementById('petType').value = cells[3].innerHTML;
+    document.getElementById('tanggal').value = cells[4].innerHTML;
+    document.getElementById('jenisPerawatan').value = cells[5].innerHTML;
+
+    row.parentNode.removeChild(row);
+    alert('Data berhasil diubah!');
+}
+
+/**
+ * Menghapus baris di tabel.
+ * @param {HTMLElement} btn - Tombol delete yang diklik.
+ */
+function deleteRow(btn) {
+    let row = btn.parentNode.parentNode.parentNode;
+    row.parentNode.removeChild(row);
+    alert('Data berhasil dihapus!');
+}
+
+/**
+ * Mencari teks di tabel berdasarkan input pencarian.
+ * @param {string} tableId - ID tabel yang dicari.
+ * @param {string} inputId - ID input pencarian.
+ */
+function searchTable(tableId, inputId) {
+    let input, filter, table, tr, td, i, j, txtValue, match;
+    input = document.getElementById(inputId);
+    filter = input.value.toUpperCase();
+    table = document.getElementById(tableId);
+    tr = table.getElementsByTagName("tr");
+
+    for (i = 1; i &lt; tr.length; i++) {
+        tr[i].style.display = "none";
+        td = tr[i].getElementsByTagName("td");
+        for (j = 0; j &lt; td.length; j++) {
+            if (td[j]) {
+                txtValue = td[j].textContent || td[j].innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                    break;
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Mengurutkan tabel secara ascending berdasarkan kolom yang dipilih.
+ * @param {string} tableId - ID tabel yang diurutkan.
+ * @param {number} column - Indeks kolom yang diurutkan.
+ */
+function sortTable(tableId, column) {
+    let table, rows, switching, i, x, y, shouldSwitch;
+    table = document.getElementById(tableId);
+    switching = true;
+
+    while (switching) {
+        switching = false;
+        rows = table.rows;
+
+        for (i = 1; i &lt; (rows.length - 1); i++) {
+            shouldSwitch = false;
+            x = rows[i].getElementsByTagName("TD")[column];
+            y = rows[i + 1].getElementsByTagName("TD")[column];
+
+            if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+                shouldSwitch = true;
+                break;
+            }
+        }
+        if (shouldSwitch) {
+            rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+            switching = true;
+        }
+    }
+    alert('Tabel berhasil diurutkan!');
+}
+
+/**
+ * Mengurutkan tabel secara descending berdasarkan kolom yang dipilih.
+ * @param {string} tableId - ID tabel yang diurutkan.
+ * @param {number} column - Indeks kolom yang diurutkan.
+ */
+function sortTableDesc(tableId, column) {
+    let table, rows, switching, i, x, y, shouldSwitch;
+    table = document.getElementById(tableId);
+    switching = true;
+
+    while (switching) {
+        switching = false;
+        rows = table.rows;
+
+        for (i = 1; i &lt; (rows.length - 1); i++) {
+            shouldSwitch = false;
+            x = rows[i].getElementsByTagName("TD")[column];
+            y = rows[i + 1].getElementsByTagName("TD")[column];
+
+            if (x.innerHTML.toLowerCase() &lt; y.innerHTML.toLowerCase()) {
+                shouldSwitch = true;
+                break;
+            }
+        }
+        if (shouldSwitch) {
+            rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+            switching = true;
+        }
+    }
+    alert('Tabel berhasil diurutkan!');
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#addEntry">addEntry</a></li><li><a href="global.html#deleteRow">deleteRow</a></li><li><a href="global.html#editRow">editRow</a></li><li><a href="global.html#searchTable">searchTable</a></li><li><a href="global.html#sortTable">sortTable</a></li><li><a href="global.html#sortTableDesc">sortTableDesc</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.3</a> on Wed Jun 19 2024 04:06:30 GMT+0700 (Waktu Indonesia Barat)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>
